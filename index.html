@@ -1,1 +1,94 @@
-Hello Anand Haresh karmarkar 8012
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Page</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --accent: #2563eb;
+      --border: #e4e4e7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.92;
+    }
+
+    #status {
+      margin-top: 1rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Demo Site</strong>
+  </header>
+
+  <main>
+    <section class="card">
+      <h1>Hello, world</h1>
+      <p>This is a starter <code>index.html</code> file for quick local testing.</p>
+      <button id="click-btn" type="button">Click me</button>
+      <p id="status" aria-live="polite">Not clicked yet.</p>
+    </section>
+  </main>
+
+  <script>
+    const btn = document.getElementById("click-btn");
+    const status = document.getElementById("status");
+    let count = 0;
+
+    btn.addEventListener("click", () => {
+      count += 1;
+      status.textContent = `Clicked ${count} ${count === 1 ? "time" : "times"}.`;
+    });
+  </script>
+</body>
+</html>
+
